@@ -6,6 +6,7 @@ nepa_tracker_api/venv/
 nepa_tracker_api/seed_data.py
 nepa_tracker_api/PREDICTIONS.md
 nepa_tracker_api/test_*.py
+nepa_tracker_api/backtest_predictions.py
 
 # --- Web Ignores (React/Vite) ---
 nepa_tracker_web/node_modules/
