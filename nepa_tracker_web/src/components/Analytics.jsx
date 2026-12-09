@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
+import { pollWhileVisible } from '../pollWhileVisible';
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell 
 } from 'recharts';
@@ -207,9 +208,9 @@ export default function Analytics({ darkMode }) {
     };
 
     fetchMonthlyStats();
-    const pollTimer = isCurrentMonth ? setInterval(fetchMonthlyStats, 60000) : null;
+    const stopPolling = isCurrentMonth ? pollWhileVisible(fetchMonthlyStats, 60000) : null;
     return () => {
-      if (pollTimer) clearInterval(pollTimer);
+      if (stopPolling) stopPolling();
       if (monthlyAbortRef.current) monthlyAbortRef.current.abort();
     };
   }, [API_URL, currentYear, currentMonth]);
@@ -283,9 +284,9 @@ export default function Analytics({ darkMode }) {
     };
 
     fetchMasterData();
-    const pollTimer = isCurrentPeriod ? setInterval(fetchMasterData, 60000) : null;
+    const stopPolling = isCurrentPeriod ? pollWhileVisible(fetchMasterData, 60000) : null;
     return () => {
-      if (pollTimer) clearInterval(pollTimer);
+      if (stopPolling) stopPolling();
       if (masterAbortRef.current) masterAbortRef.current.abort();
     };
   }, [API_URL, selectedDate, timeframe]);

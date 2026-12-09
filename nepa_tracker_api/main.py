@@ -217,7 +217,8 @@ app.add_middleware(
     CORSMiddleware,
     # nepa.chukwudi.me is a free domain until 6 Dec 2027: see DOMAIN_ROLLBACK.md before removing it.
     allow_origins=["http://localhost:5173", "https://nepa-tracker.netlify.app", "https://nepa.chukwudi.me"],
-    allow_credentials=True,
+    # No cookies are used (admin auth is the X-Admin-Token header), so credentialed CORS stays off.
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -480,7 +481,9 @@ def get_master_analytics(date: str, timeframe: str = "day", db: Session = Depend
         }
     except ValueError:
         raise HTTPException(status_code=400, detail="Invalid date format provided.")
-    except Exception as e:
+    except Exception:
+        # Keep the 500 vague for the browser, but put the real error and stack trace in Render's logs.
+        logging.getLogger(__name__).exception("Analytics failed for date=%s timeframe=%s", date, timeframe)
         raise HTTPException(status_code=500, detail="An internal server error occurred.")
 
 @app.get("/api/analytics/monthly/{year}/{month}")

@@ -366,7 +366,7 @@ function App() {
           <div className="max-w-[1600px] mx-auto flex justify-between items-center p-2 px-4 lg:p-3 lg:px-6">
             <div className="flex items-center gap-2 lg:gap-3">
               <div className="p-1.5 lg:p-2 bg-blue-100 dark:bg-blue-600/20 border border-blue-200 dark:border-blue-500/30">
-                <Activity className="text-blue-600 dark:text-blue-400" size={16} lg:size={20} />
+                <Activity className="text-blue-600 dark:text-blue-400 lg:w-5 lg:h-5" size={16} />
               </div>
               <div>
                 <h1 className="text-base lg:text-lg font-black tracking-tighter text-slate-900 dark:text-white leading-none uppercase">NEPA TRACKER</h1>
@@ -511,7 +511,7 @@ function App() {
                         const relativeDay = getRelativeDay(log.timestamp);
 
                         return (
-                          <div key={index} className={`flex flex-row items-center justify-between p-4 lg:p-6 transition-colors group hover:bg-slate-50 dark:hover:bg-slate-900/40 ${
+                          <div key={log.id ?? index} className={`flex flex-row items-center justify-between p-4 lg:p-6 transition-colors group hover:bg-slate-50 dark:hover:bg-slate-900/40 ${
                             log.event === 'ON' 
                               ? 'border-b-[6px] border-slate-200 dark:border-slate-800' 
                               : 'border-b border-slate-100 dark:border-slate-800/50'

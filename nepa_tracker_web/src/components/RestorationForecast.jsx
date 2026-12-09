@@ -50,7 +50,12 @@ function RestorationForecast({ status, apiUrl }) {
     let timer;
     let expiration;
     let controller;
+    let inFlight = false;
     const refresh = async () => {
+      clearTimeout(timer);
+      // Hidden tabs stop here without scheduling another check; onVisible restarts the loop.
+      if (stopped || inFlight || document.visibilityState !== 'visible') return;
+      inFlight = true;
       const requestStarted = performance.now();
       controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 12000);
@@ -75,12 +80,19 @@ function RestorationForecast({ status, apiUrl }) {
       } catch {
         if (!stopped) { setError(true); setForecast(null); }
       } finally {
+        inFlight = false;
         clearTimeout(timeout);
         if (!stopped) timer = setTimeout(refresh, 60000);
       }
     };
+    const onVisible = () => { if (document.visibilityState === 'visible') refresh(); };
+    document.addEventListener('visibilitychange', onVisible);
     refresh();
-    return () => { stopped = true; clearTimeout(timer); clearTimeout(expiration); controller?.abort(); };
+    return () => {
+      stopped = true;
+      document.removeEventListener('visibilitychange', onVisible);
+      clearTimeout(timer); clearTimeout(expiration); controller?.abort();
+    };
   }, [status, apiUrl]);
 
   if (status !== 'OFF') return null;
