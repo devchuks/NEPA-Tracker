@@ -1,1 +1,5 @@
+# Send the old Netlify address to the custom domain. 302 (temporary) on purpose: nepa.chukwudi.me is free
+# until 6 Dec 2027, and browsers would cache a 301 forever. Remove this rule first when rolling back (DOMAIN_ROLLBACK.md).
+https://nepa-tracker.netlify.app/*  https://nepa.chukwudi.me/:splat  302!
+
 /* /index.html 200
