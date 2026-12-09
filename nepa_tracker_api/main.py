@@ -215,7 +215,8 @@ logging.getLogger("uvicorn.access").addFilter(PingFilter())
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "https://nepa-tracker.netlify.app"],
+    # nepa.chukwudi.me is a free domain until 6 Dec 2027: see DOMAIN_ROLLBACK.md before removing it.
+    allow_origins=["http://localhost:5173", "https://nepa-tracker.netlify.app", "https://nepa.chukwudi.me"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
